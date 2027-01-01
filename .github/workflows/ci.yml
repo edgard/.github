@@ -24,12 +24,28 @@ jobs:
   shared:
     uses: ./.github/workflows/pr-checks.yml
 
+  actions:
+    name: Test shared actions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-task
+      - name: Run tests with the configured Task version
+        run: |
+          version=$(awk '$1 == "version:" { print $2 }' .github/actions/setup-task/action.yml)
+          [[ -n "$version" && "$(task --version)" == *"$version"* ]]
+          task test
+
   quality-gate:
     name: Quality Gate
     runs-on: ubuntu-latest
     timeout-minutes: 5
     needs:
       - shared
+      - actions
     if: ${{ always() }}
     steps:
       - name: Check Job Results

@@ -27,6 +27,9 @@ Run `actionlint -shellcheck shellcheck` and
 The [shared workflow](.github/workflows/pr-checks.yml) also runs Dependency
 Review. Its checkouts use read-only repository access. Do not pass secrets.
 
-For changes here, install Task, actionlint, ShellCheck and zizmor, then run
-`task check`. Review the effect on each caller and test the pinned update
+For changes here, install Task, actionlint, ShellCheck and zizmor. Run
+`task setup` to check prerequisites and `task check` for `task lint` and
+`task test`. The tests use temporary artifacts without credentials or network
+access. CI installs Task through the local action before running those tests.
+Review the effect on each caller and test the pinned update
 in a pull request before merging it there.
