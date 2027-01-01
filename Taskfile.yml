@@ -1,0 +1,12 @@
+---
+version: '3'
+tasks:
+  lint:
+    desc: Check workflows, shell scripts and local actions
+    cmds:
+      - actionlint -shellcheck shellcheck
+      - zizmor --offline --min-severity medium .github
+  check:
+    desc: Run local validation
+    cmds:
+      - task: lint
