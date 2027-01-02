@@ -21,10 +21,6 @@ labels in each repository, and keep project instructions and licenses local.
   tree, without a GitHub token or access to the Docker socket. Call it from a pull request
   workflow on open, synchronize, reopen and edit. Keep a local Quality Gate
   that requires the shared job and project tests to succeed.
-- [CodeQL analysis](.github/workflows/analyze.yml) scans one language per
-  matrix entry. Callers own their language list and triggers. Grant contents
-  read and security-events write. Swift callers must supply a root Swift
-  package containing only the probes to build on Apple silicon.
 - [Task setup](.github/actions/setup-task/action.yml) installs Task for CI.
 - [Cosign setup](.github/actions/setup-cosign/action.yml) pins the installer
   and the Cosign release for both signing and verification. The caller owns
@@ -40,6 +36,13 @@ labels in each repository, and keep project instructions and licenses local.
 Pin external calls to the full reviewed commit with a trailing `# master`
 for Renovate. Keep the workflow and actions on the same revision. Revert
 the caller’s pin to roll back. Never pass inherited secrets.
+
+## Code scanning
+
+Each public repository uses [GitHub-managed CodeQL](https://docs.github.com/en/code-security/concepts/code-scanning/setup-types).
+This repository scans Actions. The [OpenTofu checks](https://github.com/edgard/home-ops/blob/master/terraform/github/policies.tf)
+verify the minimum language set for each repository. Keep the CodeQL merge rule
+separate from Quality Gate.
 
 ## Development
 
