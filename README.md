@@ -42,7 +42,9 @@ the caller’s pin to roll back. Never pass inherited secrets.
 Each public repository uses [GitHub-managed CodeQL](https://docs.github.com/en/code-security/concepts/code-scanning/setup-types).
 This repository scans Actions. The [OpenTofu checks](https://github.com/edgard/home-ops/blob/master/terraform/github/policies.tf)
 verify the minimum language set for each repository. Keep the CodeQL merge rule
-separate from Quality Gate.
+separate from Quality Gate. GitHub automatically scans same-repository pull
+requests targeting the default branch. For contributions from forks, check
+the available scan results before merging.
 
 ## Development
 
