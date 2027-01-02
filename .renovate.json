@@ -1,0 +1,59 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":disableDependencyDashboard",
+    ":semanticCommits",
+    ":timezone(Europe/Warsaw)",
+    "helpers:pinGitHubActionDigestsToSemver"
+  ],
+  "rebaseWhen": "behind-base-branch",
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "vulnerabilityAlerts": {
+    "minimumReleaseAge": null,
+    "schedule": [
+      "at any time"
+    ],
+    "updateNotScheduled": true
+  },
+  "enabledManagers": [
+    "github-actions",
+    "custom.regex"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        ".github/actions/attest-release/action.yml"
+      ],
+      "matchStrings": [
+        "syft-version: (?<currentValue>v[0-9.]+)"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "anchore/syft"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        ".github/actions/setup-task/action.yml"
+      ],
+      "matchStrings": [
+        "version: (?<currentValue>[0-9.]+)"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "go-task/task"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        ".github/workflows/pr-checks.yml"
+      ],
+      "matchStrings": [
+        "RENOVATE_IMAGE: ghcr.io/renovatebot/renovate:(?<currentValue>[0-9.]+)@(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ghcr.io/renovatebot/renovate"
+    }
+  ]
+}

@@ -38,6 +38,38 @@ jobs:
         with:
           args: --offline --min-severity medium .github
 
+  renovate:
+    name: Renovate policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate policy and extract dependencies offline
+        env:
+          RENOVATE_IMAGE: ghcr.io/renovatebot/renovate:45.61.0@sha256:0f16f4775c300d3edb661f6c93842921ff0a19bf1400bef28aad93bc4b7957aa
+        run: |
+          git archive HEAD | docker run --rm -i --network none --entrypoint bash "$RENOVATE_IMAGE" -euo pipefail -c '
+            cd "$(mktemp -d)"
+            tar -xf -
+            git init -q
+            git add --force .
+            echo "{}" > /tmp/global.json
+            export RENOVATE_CONFIG_FILE=/tmp/global.json
+            renovate-config-validator --strict --no-global .renovate.json >&2
+            LOG_LEVEL=debug LOG_FORMAT=json renovate --platform=local --onboarding=false \
+              --config-file-names=.renovate.json --require-config=required --dry-run=extract
+          ' | jq -es --slurpfile policy .renovate.json '
+            [.[] | select(.msg == "Extracted dependencies") | .packageFiles][] |
+            [.regex[]?.deps[].depName] as $found |
+            [$policy[0].customManagers[]?.depNameTemplate | select(. != null)] as $expected |
+            if length == 0 then error("No dependencies found")
+            elif ($expected - $found | length) > 0 then error("Missing dependencies: \($expected - $found)")
+            elif ($policy[0].customManagers | length) > 0 and ($found | length) == 0 then error("No custom matches")
+            else map_values(map(.deps | length) | add) end
+          '
+
   dependency-review:
     name: Dependency Review
     runs-on: ubuntu-latest

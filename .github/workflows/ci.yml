@@ -38,6 +38,8 @@ jobs:
         run: |
           version=$(awk '$1 == "cosign-release:" { print $2 }' .github/actions/setup-cosign/action.yml)
           cosign version --json | jq -e --arg version "$version" '.gitVersion == $version'
+      - name: Check standalone Bash scripts
+        run: shellcheck .github/actions/*/*.sh tests/*.sh
       - name: Run tests with the configured Task version
         run: |
           version=$(awk '$1 == "version:" { print $2 }' .github/actions/setup-task/action.yml)
