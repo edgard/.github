@@ -6,12 +6,14 @@ labels:
 body:
   - type: markdown
     attributes:
-      value: Issues are public. Remove sensitive details and report vulnerabilities privately through the affected project’s security policy.
+      value: |
+        Remove credentials, private URLs, personal data and precise locations from examples and screenshots.
+        For suspected vulnerabilities, [report privately](https://github.com/edgard/.github/blob/master/SECURITY.md).
   - type: input
     id: environment
     attributes:
       label: Which component and version are affected?
-      description: Include the project name and the relevant revision.
+      description: Include the revision and relevant environment, such as the OS, browser or runtime version.
     validations:
       required: true
   - type: textarea

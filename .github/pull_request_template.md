@@ -1,9 +1,13 @@
-<!-- Report suspected vulnerabilities privately through the affected project’s security policy. -->
+<!-- Report vulnerabilities privately using https://github.com/edgard/.github/blob/master/SECURITY.md -->
 
 ## Summary
 
-<!-- Explain the change, impact on existing users and how to roll it back. -->
+<!-- Explain why this change helps, link related issues and describe any deployment, data or rollback impact. -->
 
 ## Validation
 
-<!-- List the checks that ran and any remaining gaps. Omit credentials and private data. -->
+<!-- List checks, results, untested cases and relevant platforms. Redact examples and screenshots. -->
+
+## Documentation
+
+<!-- List updated guides or wiki pages and any documentation you reviewed that needed no change. -->

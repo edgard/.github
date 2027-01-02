@@ -1,9 +1,20 @@
 # Shared GitHub configuration
 
-This repository supplies default community files for projects that have no
-local equivalent. Local issue forms, security policies and contributor
-instructions take precedence.
+GitHub uses these [account defaults](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file)
+in public and private repositories without a local override. Edit the
+[contribution guide](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md),
+[security policy](SECURITY.md), [issue forms](.github/ISSUE_TEMPLATE) and
+[PR template](.github/pull_request_template.md) here. A local issue form or
+configuration replaces the whole shared set. Keep the `bug` and `enhancement`
+labels in each repository, and keep project instructions and licenses local.
 
+## Shared automation
+
+- [Quality Gate](.github/actions/quality-gate/action.yml) checks the results
+  of every job listed in the caller's `needs`. Keep the job named `Quality Gate`,
+  run it with `if: always()`, and pass `${{ toJSON(needs) }}` as `results`.
+  Follow the [local example](.github/workflows/ci.yml). Other repositories
+  call the pinned action directly without checking out their own code for this job.
 - [PR checks](.github/workflows/pr-checks.yml) validates titles, checks
   workflows and reviews new dependencies. Call it from a pull request
   workflow on open, synchronize, reopen and edit. Keep a local Quality Gate
@@ -24,3 +35,12 @@ instructions take precedence.
 Pin external calls to the full reviewed commit with a trailing `# master`
 for Renovate. Keep the workflow and actions on the same revision. Revert
 the caller’s pin to roll back. Never pass inherited secrets.
+
+## Development
+
+Install Task, actionlint, ShellCheck and zizmor. Run
+`task setup` to check prerequisites and `task check` for `task lint` and
+`task test`. The tests use temporary artifacts without credentials or network
+access. CI installs Task through the local action before running those tests.
+Review the effect on each caller and test the pinned update
+in a pull request before merging it there.
