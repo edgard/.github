@@ -1,0 +1,16 @@
+---
+name: Quality Gate
+description: Require every declared prerequisite job to succeed.
+inputs:
+  results:
+    description: JSON object from the calling job's needs context.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Check job results
+      shell: bash
+      env:
+        JOB_RESULTS: ${{ inputs.results }}
+      run: |
+        jq -se 'length == 1 and (.[0] | type == "object" and length > 0 and all(.[]; .result == "success"))' <<< "$JOB_RESULTS"
