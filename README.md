@@ -16,7 +16,9 @@ labels in each repository, and keep project instructions and licenses local.
   Follow the [local example](.github/workflows/ci.yml). Other repositories
   call the pinned action directly without checking out their own code for this job.
 - [PR checks](.github/workflows/pr-checks.yml) validates titles, checks
-  workflows and reviews new dependencies. Call it from a pull request
+  workflows, reviews new dependencies and validates the caller's root
+  `.renovate.json`. Dependency extraction runs offline against the committed
+  tree, without a GitHub token or access to the Docker socket. Call it from a pull request
   workflow on open, synchronize, reopen and edit. Keep a local Quality Gate
   that requires the shared job and project tests to succeed.
 - [CodeQL analysis](.github/workflows/analyze.yml) scans one language per
