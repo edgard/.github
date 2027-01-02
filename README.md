@@ -24,6 +24,9 @@ labels in each repository, and keep project instructions and licenses local.
   read and security-events write. Swift callers must supply a root Swift
   package containing only the probes to build on Apple silicon.
 - [Task setup](.github/actions/setup-task/action.yml) installs Task for CI.
+- [Cosign setup](.github/actions/setup-cosign/action.yml) pins the installer
+  and the Cosign release for both signing and verification. The caller owns
+  signing permissions and the expected identity, issuer and source commit.
 - [Release attestations](.github/actions/attest-release/action.yml) records
   build provenance and the source dependency inventory for every file in a
   verified SHA-256 manifest. Use unique, flat artifact names next to the
@@ -38,9 +41,10 @@ the caller’s pin to roll back. Never pass inherited secrets.
 
 ## Development
 
-Install Task, actionlint, ShellCheck and zizmor. Run
+Install Task, actionlint, ShellCheck, jq and zizmor. Run
 `task setup` to check prerequisites and `task check` for `task lint` and
-`task test`. The tests use temporary artifacts without credentials or network
-access. CI installs Task through the local action before running those tests.
+`task test`. The offline tests exercise the gate with successful, failed,
+cancelled, skipped and malformed results and verify release inputs using
+temporary files. CI checks the installed Task and Cosign versions.
 Review the effect on each caller and test the pinned update
 in a pull request before merging it there.
