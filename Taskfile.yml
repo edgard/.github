@@ -7,17 +7,18 @@ tasks:
   setup:
     desc: Check local tools for workflow development
     cmds:
-      - for tool in actionlint shellcheck zizmor bash shasum; do command -v "$tool" || exit 1; done
+      - for tool in actionlint shellcheck zizmor bash shasum jq; do command -v "$tool" || exit 1; done
 
   lint:
     desc: Check workflows, shell scripts and local actions
     cmds:
       - actionlint -shellcheck shellcheck
       - zizmor --offline --min-severity medium .github
-      - shellcheck .github/actions/attest-release/verify.sh tests/attestation.sh
+      - shellcheck .github/actions/*/*.sh tests/*.sh
   test:
-    desc: Test release input verification with local fixtures
+    desc: Test the quality gate and release checks offline
     cmds:
+      - bash tests/quality-gate.sh
       - bash tests/attestation.sh
   check:
     desc: Run local validation
